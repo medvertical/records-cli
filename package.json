@@ -1,6 +1,6 @@
 {
   "name": "@records-fhir/cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "FHIR validation CLI for local files and Records workflows. Free local validation; advanced evidence and drift workflows require Records.",
   "type": "module",
   "license": "Apache-2.0",
@@ -10,8 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/medvertical/records-cli.git",
-    "directory": "cli"
+    "url": "git+https://github.com/medvertical/records-cli.git"
   },
   "homepage": "https://medvertical.com/developers",
   "bugs": {

@@ -15,7 +15,7 @@ export function createProgram(): Command {
   program
     .name('records')
     .description('FHIR validation CLI for local files and Records workflows')
-    .version('0.1.1')
+    .version('0.1.2')
     .option('--api-url <url>', 'Records API base URL')
     .option('-s, --server-id <id>', 'Default FHIR server ID', parseInt)
     .option('-e, --environment <env>', 'Environment label (dev/test/staging/prod)')
