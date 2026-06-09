@@ -1,0 +1,63 @@
+{
+  "name": "@records-fhir/cli",
+  "version": "0.1.1",
+  "description": "FHIR validation CLI for local files and Records workflows. Free local validation; advanced evidence and drift workflows require Records.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/medvertical/records-cli.git",
+    "directory": "cli"
+  },
+  "homepage": "https://medvertical.com/developers",
+  "bugs": {
+    "url": "https://github.com/medvertical/records-cli/issues"
+  },
+  "keywords": [
+    "fhir",
+    "validation",
+    "cli",
+    "dataops",
+    "conformance",
+    "healthcare",
+    "interoperability",
+    "hl7"
+  ],
+  "bin": {
+    "records": "./dist/bin/records.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "generate:schema": "tsx scripts/generate-r4-elements.ts",
+    "build": "tsc && node scripts/copy-data.mjs",
+    "prepack": "npm run build",
+    "pack:dry": "npm pack --dry-run",
+    "dev": "tsx bin/records.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@records-fhir/validator": "^0.1.11",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
