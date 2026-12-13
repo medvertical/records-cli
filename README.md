@@ -160,6 +160,14 @@ Resolution order:
 4. User `~/.recordsrc`
 5. Built-in defaults
 
+## Documentation & Links
+
+- [CLI overview & quickstart](https://medvertical.com/developers/cli)
+- [Guide: How to Add a FHIR Validation Gate to GitHub Actions](https://medvertical.com/blog/fhir-validation-gate-github-actions)
+- [CI/CD quality gate use case](https://medvertical.com/use-cases/cicd-quality-gate)
+- [Open-source validator engine (`@records-fhir/validator`)](https://medvertical.com/validator)
+- [MedVertical Records platform](https://medvertical.com/records) · [Public demo (no sign-up)](https://records.medvertical.com/demo)
+
 ## License
 
 Apache-2.0.

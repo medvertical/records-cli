@@ -12,7 +12,7 @@
     "type": "git",
     "url": "git+https://github.com/medvertical/records-cli.git"
   },
-  "homepage": "https://medvertical.com/developers",
+  "homepage": "https://medvertical.com/developers/cli",
   "bugs": {
     "url": "https://github.com/medvertical/records-cli/issues"
   },
