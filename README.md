@@ -7,6 +7,13 @@ The public CLI has two modes:
 
 - **Free local mode** validates FHIR JSON files without a Records server. It is
   designed for fast developer feedback and lightweight CI gates.
+- **Free online validator & stateless HTTP `$validate` API** — test a single
+  synthetic FHIR R4/R4B/R5/R6 JSON or XML resource in the browser without
+  installing anything at
+  [validator.records.medvertical.com](https://validator.records.medvertical.com)
+  (34 preloaded IGs including ISiK, MII KDS, KBV, HL7 Europe / EHDS, IPS, CH
+  Core, US Core, Da Vinci, mCODE; zero payload retention) or call
+  `POST https://validator.records.medvertical.com/api/public-validator/fhir/$validate?fhirVersion=R4`.
 - **Records mode** connects to a commercial Records instance for advanced
   workflows: full configured validation, baselines, drift comparison, profile
   management, multi-server runs, and evidence exports.
@@ -162,6 +169,8 @@ Resolution order:
 
 ## Documentation & Links
 
+- [Free online FHIR validator (no login, zero retention)](https://validator.records.medvertical.com) — direct presets for [R4](https://validator.records.medvertical.com/r4), [R5](https://validator.records.medvertical.com/r5), [R6](https://validator.records.medvertical.com/r6), [XML](https://validator.records.medvertical.com/xml), [ISiK](https://validator.records.medvertical.com/isik), [MII](https://validator.records.medvertical.com/mii), [EHDS](https://validator.records.medvertical.com/ehds), [IPS](https://validator.records.medvertical.com/ips), [US Core](https://validator.records.medvertical.com/us-core), and [Da Vinci](https://validator.records.medvertical.com/davinci)
+- [Stateless HTTP `$validate` API](https://validator.records.medvertical.com/about) (`POST https://validator.records.medvertical.com/api/public-validator/fhir/$validate?fhirVersion=R4`)
 - [CLI overview & quickstart](https://medvertical.com/developers/cli)
 - [Guide: How to Add a FHIR Validation Gate to GitHub Actions](https://medvertical.com/blog/fhir-validation-gate-github-actions)
 - [CI/CD quality gate use case](https://medvertical.com/use-cases/cicd-quality-gate)
