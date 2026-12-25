@@ -10,7 +10,7 @@
     "declaration": true,
     "sourceMap": true,
     "resolveJsonModule": true,
-    "baseUrl": ".",
+    "types": ["node"],
     "paths": {
       "@shared/*": ["../shared/*"],
       "@records-fhir/validator": ["../packages/validator/dist/index.d.ts"],

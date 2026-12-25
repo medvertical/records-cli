@@ -1,7 +1,7 @@
 import type { Command } from 'commander';
 import { resolveOptions } from '../config.js';
 import { RecordsClient } from '../client.js';
-import { OutputFormatter } from '../output.js';
+import { OutputFormatter, exitAfterStdoutFlush } from '../output.js';
 import { ExitCode } from '../types.js';
 import type { HealthResponse, ReadinessResponse } from '../types.js';
 
@@ -24,7 +24,7 @@ export function registerStatusCommand(program: Command): void {
         const healthData = health.status === 'fulfilled' ? health.value : null;
         const readinessData = readiness.status === 'fulfilled' ? readiness.value : null;
 
-        const isHealthy = healthData !== null && (readinessData?.status === 'ready' || readinessData?.status === 'ok' || healthData.status === 'ok');
+        const isHealthy = healthData !== null && (readinessData?.status === 'ready' || readinessData?.status === 'ok');
 
         if (options.json) {
           out.printResult({
@@ -57,10 +57,10 @@ export function registerStatusCommand(program: Command): void {
           out.printHuman('');
         }
 
-        process.exit(isHealthy ? ExitCode.PASS : ExitCode.ERROR);
+        exitAfterStdoutFlush(isHealthy ? ExitCode.PASS : ExitCode.ERROR);
       } catch (error) {
         const exitCode = out.printError(error);
-        process.exit(exitCode);
+        exitAfterStdoutFlush(exitCode);
       }
     });
 }

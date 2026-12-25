@@ -94,6 +94,18 @@ export class OutputFormatter {
   }
 }
 
+/**
+ * Exit only after stdout has drained. A bare process.exit() tears the
+ * process down while piped stdout is still buffered, truncating large
+ * JSON output at the 64KB pipe buffer. The sentinel write's callback
+ * fires after every previously queued chunk reached the OS; exitCode is
+ * set first so the status survives even a natural event-loop exit.
+ */
+export function exitAfterStdoutFlush(code: number): void {
+  process.exitCode = code;
+  process.stdout.write('', () => process.exit(code));
+}
+
 export function statusEmoji(exitCode: ExitCodeValue): string {
   switch (exitCode) {
     case ExitCode.PASS: return '\u2705';
